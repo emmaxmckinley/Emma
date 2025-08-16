@@ -5,6 +5,6 @@ module com.example.distractionloggermain {
     requires org.controlsfx.controls;
     requires org.kordamp.bootstrapfx.core;
 
-    opens com.example.distractionloggermain to javafx.fxml;
-    exports com.example.distractionloggermain;
+    opens au.edu.QUT.distractionloggermain to javafx.fxml;
+    exports au.edu.QUT.distractionloggermain;
 }
