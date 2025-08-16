@@ -4,7 +4,7 @@
          xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
     <modelVersion>4.0.0</modelVersion>
 
-    <groupId>com.example</groupId>
+    <groupId>au.edu.QUT</groupId>
     <artifactId>distractionLoggerMain</artifactId>
     <version>1.0-SNAPSHOT</version>
     <name>distractionLoggerMain</name>
@@ -70,7 +70,7 @@
                         <id>default-cli</id>
                         <configuration>
                             <mainClass>
-                                com.example.distractionloggermain/com.example.distractionloggermain.HelloApplication
+                                au.edu.QUT.distractionloggermain/au.edu.QUT.distractionloggermain.HelloApplication
                             </mainClass>
                             <launcher>app</launcher>
                             <jlinkZipName>app</jlinkZipName>
