@@ -11,7 +11,7 @@ public class Session {
 
         // Get user's goals for the session
         System.out.println("What are your goals for this study session?");
-        System.out.print("> ");
+        System.out.print("- ");
         String goals = scanner.nextLine();
         System.out.println("\nGreat! You want to: " + goals);
         System.out.println("Let's help you stay focused!\n");
