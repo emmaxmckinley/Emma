@@ -1,4 +1,4 @@
-package com.example.distractionloggermain;
+package au.edu.QUT.distractionloggermain;
 
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
