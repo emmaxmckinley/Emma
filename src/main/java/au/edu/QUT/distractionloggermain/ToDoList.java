@@ -92,7 +92,7 @@ public class ToDoList {
         System.out.print("Enter the description of the item: ");
         Scanner scanner = new Scanner(System.in);
         String description = scanner.nextLine();
-        // TODO Now: Call the add(ToDoItem item) method of the user's to-do items list to add a new item
+        user.Add(new ToDoItem(description));
     }
 
     /**
@@ -103,7 +103,8 @@ public class ToDoList {
         System.out.print("Enter the number of the item to mark as done: ");
         Scanner scanner = new Scanner(System.in);
         int itemNumber = scanner.nextInt();
-        // TODO Now: Set the isDone field of the item at the specified index to true
+        // Call the add(ToDoItem item) method of the user's to-do items list to add a new item
+        user.getToDoItems().get(itemNumber).setDone(true);
     }
 
     /**
@@ -114,7 +115,8 @@ public class ToDoList {
         System.out.print("Enter the number of the item to mark as undone: ");
         Scanner scanner = new Scanner(System.in);
         int itemNumber = scanner.nextInt();
-        // TODO Now: Set the isDone field of the item at the specified index to false
+        // Set the isDone field of the item at the specified index to true
+        user.getToDoItems().get(itemNumber).setDone(false);
     }
 
     /**
@@ -125,7 +127,8 @@ public class ToDoList {
         System.out.print("Enter the number of the item to delete: ");
         Scanner scanner = new Scanner(System.in);
         int itemNumber = scanner.nextInt();
-        // TODO Now: Remove the item at the specified index from the user's to-do items list
+        // Remove the item at the specified index from the user's to-do items list
+        user.getToDoItems().remove(itemNumber);
     }
 
     /**

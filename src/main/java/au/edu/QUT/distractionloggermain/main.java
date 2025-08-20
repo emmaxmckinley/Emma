@@ -7,6 +7,7 @@ import java.util.*;
 public class main {
     // Static list of users, acting as a database
     private static ArrayList<User> users = new ArrayList<>();
+    private static boolean isRunning = true;
 
     // Mock authentication service that always returns the first user when log in, and does nothing when sign up
     private static IAuthenticationService authService = new IAuthenticationService() {
@@ -17,16 +18,16 @@ public class main {
 
         @Override
         public User logIn(String username, String password) {
-            return users.get(0);
+            return users.getFirst();
         }
     };
-    private static boolean isRunning = true;
 
     /**
      * The entry point of the application.
      * @param args The command-line arguments.
      */
     public static void main(String[] args) {
+
         users.add(new User("test", "test"));
         while (isRunning) {
             showMenu();
@@ -80,7 +81,9 @@ public class main {
         String password = scanner.nextLine();
         User user = authService.logIn(username, password);
         System.out.println("Welcome, " + user.getUsername() + "!");
-        // TODO Now: Create an instance of the ToDoList class with the logged-in user and call the run method
+        // Create an instance of the ToDoList class with the logged-in user and call the run method
+        ToDoList usersToDoList = new ToDoList(user);
+        usersToDoList.run();
     }
 
     /**

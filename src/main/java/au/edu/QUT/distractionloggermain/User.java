@@ -2,6 +2,7 @@ package au.edu.QUT.distractionloggermain;
 import java.util.ArrayList;
 
 public class User {
+    private ArrayList<ToDoItem> toDoItems;
     private String username;
     private String password;
 
@@ -40,8 +41,10 @@ public class User {
     public void setPassword(String password) {
         this.password = password;
     }
-    private ArrayList<ToDoItem> toDoItems;
 
+    public void Add(ToDoItem item){
+        toDoItems.add(item);
+    }
 
 
     /**
