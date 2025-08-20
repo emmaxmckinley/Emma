@@ -20,7 +20,7 @@ public class ToDoList {
      * Displays the main menu to the user.
      */
     private void showMenu() {
-        System.out.println("1. Show all items");
+        System.out.println("\n1. Show all items");
         System.out.println("2. Add an item");
         System.out.println("3. Mark an item as done");
         System.out.println("4. Mark an item as undone");
@@ -28,7 +28,7 @@ public class ToDoList {
         System.out.println("6. Exit");
         System.out.print("Enter your choice: ");
         Scanner scanner = new Scanner(System.in);
-        int choice = scanner.nextInt();
+        String choice = scanner.nextLine();
         handleMenu(choice);
     }
 
@@ -45,24 +45,24 @@ public class ToDoList {
      * Handles the user's choice, mapping the menu options to the corresponding methods.
      * @param choice The user's choice.
      */
-    public void handleMenu(int choice) {
+    public void handleMenu(String choice) {
         switch (choice) {
-            case 1:
+            case "1":
                 onShowAllItems();
                 break;
-            case 2:
+            case "2":
                 onAddItem();
                 break;
-            case 3:
+            case "3":
                 onMarkAsDone();
                 break;
-            case 4:
+            case "4":
                 onMarkAsUndone();
                 break;
-            case 5:
+            case "5":
                 onDeleteItem();
                 break;
-            case 6:
+            case "6":
                 onExit();
                 break;
             default:

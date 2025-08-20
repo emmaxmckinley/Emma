@@ -8,10 +8,10 @@ public class AuthenticationService implements IAuthenticationService {
     private ArrayList<User> users;
 
 
-    public AuthenticationService(){
+    public AuthenticationService(ArrayList<User> userList){
         // TODO Now: Add a constructor to initialize the users list with the default user
         users = new ArrayList<>();
-        users.add(new User("test", "test"));
+        users.addAll(userList);
     }
 
     /**
@@ -42,7 +42,7 @@ public class AuthenticationService implements IAuthenticationService {
     public User logIn(String username, String password) {
         // Implement the logIn method to return the user if the username and password match, and null otherwise
         for (User user : users) {
-            if ((Objects.equals(user.getUsername(), username)) & Objects.equals(user.getPassword(), password)) {
+            if ((Objects.equals(user.getUsername(), username)) & (Objects.equals(user.getPassword(), password))) {
                 return user;
             }
         }
