@@ -7,27 +7,18 @@ import java.util.*;
 public class main {
     // Static list of users, acting as a database
     private static ArrayList<User> users = new ArrayList<>();
+    private static boolean isRunning = true;
 
     // Mock authentication service that always returns the first user when log in, and does nothing when sign up
-    private static IAuthenticationService authService = new IAuthenticationService() {
-        @Override
-        public User signUp(String username, String password) {
-            return null;
-        }
-
-        @Override
-        public User logIn(String username, String password) {
-            return users.get(0);
-        }
-    };
-    private static boolean isRunning = true;
+    private static IAuthenticationService authService = new AuthenticationService(users);
 
     /**
      * The entry point of the application.
      * @param args The command-line arguments.
      */
     public static void main(String[] args) {
-        users.add(new User("test", "test"));
+
+        authService.signUp("test", "test");
         while (isRunning) {
             showMenu();
         }
@@ -37,14 +28,14 @@ public class main {
      * Displays the main menu to the user.
      */
     public static void showMenu() {
-        System.out.println("Welcome to the To-Do List Application!");
+        System.out.println("\nWelcome to the To-Do List Application!");
         System.out.println("1. Log in");
         System.out.println("2. Sign up");
         System.out.println("3. Exit");
         System.out.print("Enter your choice: ");
         // Ask for user choice
         Scanner scanner = new Scanner(System.in);
-        int choice = scanner.nextInt();
+        String choice = scanner.nextLine();
         handleMenu(choice);
     }
 
@@ -52,15 +43,15 @@ public class main {
      * Handles the user's choice, mapping the menu options to the corresponding methods.
      * @param choice The user's choice.
      */
-    public static void handleMenu(int choice) {
+    public static void handleMenu(String choice) {
         switch (choice) {
-            case 1:
+            case "1":
                 onLogIn();
                 break;
-            case 2:
+            case "2":
                 onSignUp();
                 break;
-            case 3:
+            case "3":
                 onExit();
                 break;
             default:
@@ -79,8 +70,14 @@ public class main {
         System.out.print("Enter your password: ");
         String password = scanner.nextLine();
         User user = authService.logIn(username, password);
-        System.out.println("Welcome, " + user.getUsername() + "!");
-        // TODO Now: Create an instance of the ToDoList class with the logged-in user and call the run method
+        if (user != null){
+            System.out.println("Welcome, " + user.getUsername() + "!");
+            // Create an instance of the ToDoList class with the logged-in user and call the run method
+            ToDoList usersToDoList = new ToDoList(user);
+            usersToDoList.run();
+        }
+        System.out.println("Password or username incorrect :(");
+        showMenu();
     }
 
     /**
@@ -93,7 +90,11 @@ public class main {
         System.out.print("Enter your password: ");
         String password = scanner.nextLine();
         User user = authService.signUp(username, password);
-        // TODO Later: Shows a message based on the result
+        // Show a message based on the result of the signUp method
+        // - If the user is not null, show "User <username> has been created successfully!"
+        // - If the user is null, show "The username is already taken!"
+        if (user != null) System.out.print("User " + user.getUsername() + " has been created successfully!");
+        else System.out.print("The username is already taken!");
     }
 
     /**
