@@ -21,18 +21,15 @@ public class AuthenticationService implements IAuthenticationService {
      */
     @Override
     public User signUp(String username, String password) {
-        // Implement the signUp method to add a new user to the list if the username is not taken and return the user; returns null otherwise
-
+        // Add a new user if username is not taken, return the user; returns null otherwise
         for (User user : users) {
             if (Objects.equals(user.getUsername(), username)) {
                 return null;
             }
         }
         users.add(new User(username, password));
-        return users.getLast();
-
+        return users.get(users.size() - 1);
     }
-
     /**
      * @param username - the username you wish to log in with
      * @param password - the password corresponding to the username
