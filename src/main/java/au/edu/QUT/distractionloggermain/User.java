@@ -1,10 +1,25 @@
 package au.edu.QUT.distractionloggermain;
+
+import jakarta.persistence.*;
 import java.util.ArrayList;
 
+@Entity
+@Table(name = "users")
 public class User {
-    private ArrayList<ToDoItem> toDoItems;
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false, unique = true)
     private String username;
+
+    @Column(nullable = false)
     private String password;
+
+    @Transient
+    private ArrayList<ToDoItem> toDoItems;
+
+    public User() {}
 
     public User(String username, String password) {
         this.username = username;
@@ -12,46 +27,41 @@ public class User {
         this.toDoItems = new ArrayList<>();
     }
 
-    /**
-     * Gets the username of the user.
-     */
+    public Long getId() {
+        return id;
+    }
+
     public String getUsername() {
         return username;
     }
 
-    /**
-     * Gets the password of the user.
-     */
-    public String getPassword() {
-        return password;
-    }
-
-    /**
-     * Sets the username of the user.
-     * @param username The username to set.
-     */
     public void setUsername(String username) {
         this.username = username;
     }
 
-    /**
-     * Sets the password of the user.
-     * @param password The password to set.
-     */
+    public String getPassword() {
+        return password;
+    }
+
     public void setPassword(String password) {
         this.password = password;
     }
 
-    public void Add(ToDoItem item){
+    public void Add(ToDoItem item) {
+        if (toDoItems == null) {
+            toDoItems = new ArrayList<>();
+        }
         toDoItems.add(item);
     }
-
 
     /**
      * Gets the to-do items of the user.
      * @return A reference to the list of to-do items, which can be modified from outside the class.
      */
     public ArrayList<ToDoItem> getToDoItems() {
+        if (toDoItems == null) {
+            toDoItems = new ArrayList<>();
+        }
         return toDoItems;
     }
 }
